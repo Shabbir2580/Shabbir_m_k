@@ -1,11 +1,25 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import "./App.css";
+import React, { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter as Router } from "react-router-dom";
 
-import App from './App.jsx'
+// Global CSS
+import "./index.css"; // Tailwind base
+import "./App.css";   // Custom overrides
 
-createRoot(document.getElementById('root')).render(
+// Main App
+import App from "./App.jsx";
+
+// Optionally, create a global context for cart (simplified example)
+import { CartProvider } from "./context/CartContext.jsx";
+
+const root = createRoot(document.getElementById("root"));
+
+root.render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <CartProvider>
+      <Router>
+        <App />
+      </Router>
+    </CartProvider>
+  </StrictMode>
+);
